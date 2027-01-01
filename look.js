@@ -1,0 +1,52 @@
+// Animals and colors. Every drawing here is made for this app.
+// An animal stands on y = 0, is about 84 tall, centered on x = 0 and looks to the right.
+(() => {
+  const K = '#4a1530';
+  const COLORS = { rosa: ['#f08fb4', '#c2386b', '#ffd9e6'], crema: ['#fff8ee', '#f3c9b6', '#ffffff'], naranja: ['#f6a04d', '#c96a22', '#ffe6c9'], cafe: ['#b07a52', '#7d4f30', '#edd3b8'], gris: ['#a9a6b4', '#76728a', '#ecebf1'], negro: ['#4f4858', '#2b2632', '#d9d4de'], azul: ['#7cc0ea', '#3f86c4', '#dff1fd'], verde: ['#8fce9b', '#4f9a66', '#e2f6e4'], amarillo: ['#ffd46b', '#e0a22e', '#fff3cd'], lila: ['#c3a5ec', '#8a64c4', '#efe6fc'] };
+  const eye = (x, y, r = 3.6) => `<circle cx="${x}" cy="${y}" r="${r + 1.5}" fill="#fff" opacity=".9"/><circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><circle cx="${x + 1.2}" cy="${y - 1.3}" r="1.2" fill="#fff"/>`;
+  const cheek = (x, y) => [-x, x].map(v => `<circle cx="${v}" cy="${y}" r="4.200" fill="#ff8fb0" opacity=".65"/>`).join('');
+  const smile = (y, w = 6) => `<path d="M0 ${y}q${-w / 2} 4 ${-w} .5M0 ${y}q${w / 2} 4 ${w} .5" fill="none" stroke="${K}" stroke-width="1.800" stroke-linecap="round"/>`;
+  const body = (a, l, w = 23) => `<path d="M${-w} 0C${-w - 5} -32 -14 -44 0 -44S${w + 5} -32 ${w} 0z" fill="${a}"/><ellipse cx="0" cy="-13" rx="12" ry="13" fill="${l}"/>`;
+  const paws = (a, b) => [-10, 10].map(x => `<ellipse cx="${x}" cy="-3" rx="8" ry="4.500" fill="${a}" stroke="${b}" stroke-width="1.200"/>`).join('');
+  const both = f => f(-1) + f(1);
+  const ART = {
+    pajarito: ([a, b]) => `<g transform="translate(-236 -98)"><path d="M222 82l-34 20 8-26z" fill="${b}"/><path d="M200 76c-4-34 22-52 46-48 22 4 30 24 24 40-6 18-30 26-50 22-12-2-19-6-20-14z" fill="${a}"/><path d="M206 74c10-22 30-22 40-8-6 16-26 20-40 8z" fill="${b}"/><path d="M270 46l17 6-16 8z" fill="#f2a33a"/><path d="M228 90v8m12-9v9" stroke="#f2a33a" stroke-width="4"/>${eye(256, 46, 3.8)}</g>`,
+    gato: ([a, b, l]) => `<path d="M18 -7C48 -4 46 -34 35 -42" fill="none" stroke="${b}" stroke-width="8" stroke-linecap="round"/>${body(a, l)}${paws(a, b)}${both(s => `<path d="M${s * 24} -60L${s * 21} -86 ${s * 4} -75z" fill="${a}" stroke="${a}" stroke-width="3" stroke-linejoin="round"/><path d="M${s * 20} -66L${s * 18.5} -79 ${s * 9} -73z" fill="${b}"/>`)}<ellipse cx="0" cy="-56" rx="26" ry="21" fill="${a}"/><path d="M-5 -76v7M0 -77v9M5 -76v7" stroke="${b}" stroke-width="3" stroke-linecap="round"/>${eye(-10, -57)}${eye(10, -57)}${cheek(17, -49)}<path d="M-3 -52h6l-3 3.500z" fill="#e0557f"/>${smile(-48)}<path d="M-22 -50l-13 -3M-22 -46l-12 2M22 -50l13 -3M22 -46l12 2" stroke="${K}" stroke-width="1.300" stroke-linecap="round" opacity=".6"/>`,
+    perro: ([a, b, l]) => `<path d="M20 -12C36 -12 40 -24 38 -32" fill="none" stroke="${a}" stroke-width="9" stroke-linecap="round"/>${body(a, l)}${paws(a, b)}<ellipse cx="0" cy="-56" rx="25" ry="22" fill="${a}"/><ellipse cx="11" cy="-59" rx="10" ry="11" fill="${b}" opacity=".55"/>${both(s => `<path d="M${s * 14} -76C${s * 34} -80 ${s * 38} -58 ${s * 32} -42C${s * 24} -40 ${s * 22} -56 ${s * 14} -76z" fill="${b}"/>`)}<ellipse cx="0" cy="-47" rx="12" ry="9.500" fill="${l}"/>${eye(-10, -60)}${eye(10, -60)}<path d="M-4 -43q4 11 8 0z" fill="#f2688f"/><ellipse cx="0" cy="-51" rx="5" ry="3.600" fill="${K}"/>${smile(-46, 7)}<path d="M-15 -35Q0 -27 15 -35" fill="none" stroke="#e0557f" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-28" r="4" fill="#ffd46b"/>`,
+    oso: ([a, b, l]) => `${body(a, l, 27)}${paws(a, b)}${both(s => `<circle cx="${s * 19}" cy="-75" r="9.500" fill="${a}"/><circle cx="${s * 19}" cy="-75" r="5" fill="${b}"/>`)}<ellipse cx="0" cy="-57" rx="28" ry="22.500" fill="${a}"/><ellipse cx="0" cy="-49" rx="12.500" ry="9.500" fill="${l}"/>${eye(-11, -60)}${eye(11, -60)}${cheek(20, -51)}<ellipse cx="0" cy="-53" rx="5" ry="3.600" fill="${K}"/>${smile(-48)}`,
+    conejo: ([a, b, l]) => `<circle cx="24" cy="-9" r="8" fill="${l}" stroke="${b}" stroke-width="1"/>${body(a, l, 21)}${paws(a, b)}${both(s => `<path d="M${s * 5} -62C${s * 0} -92 ${s * 10} -104 ${s * 17} -98S${s * 22} -76 ${s * 17} -60z" fill="${a}"/><path d="M${s * 9} -70C${s * 7} -86 ${s * 11} -95 ${s * 14} -92S${s * 17} -78 ${s * 14} -68z" fill="${b}" opacity=".7"/>`)}<ellipse cx="0" cy="-54" rx="24" ry="20" fill="${a}"/>${eye(-10, -56)}${eye(10, -56)}${cheek(16, -48)}<path d="M-3 -51h6l-3 3.500z" fill="#e0557f"/>${smile(-47, 5)}<rect x="-3" y="-45" width="6" height="5" rx="1.200" fill="#fff" stroke="${K}" stroke-width=".8"/>`,
+    ajolote: ([a, b, l]) => `<path d="M8 -9C30 -2 36 -16 43 -26C48 -4 28 7 4 -1z" fill="${b}"/><path d="M-15 -30C-19 -6 -9 0 0 0S19 -6 15 -30z" fill="${a}"/><ellipse cx="0" cy="-13" rx="9" ry="11" fill="${l}"/>${both(s => `<path d="M${s * 13} -20l${s * 11} 6" stroke="${a}" stroke-width="7" stroke-linecap="round"/><path d="M${s * 23} -58Q${s * 33} -62 ${s * 38} -74M${s * 27} -50Q${s * 38} -50 ${s * 46} -57M${s * 25} -41Q${s * 36} -36 ${s * 44} -38" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"/>`)}<ellipse cx="0" cy="-49" rx="30" ry="21" fill="${a}"/>${eye(-16, -50)}${eye(16, -50)}${cheek(21, -41)}<path d="M-9 -43q9 8 18 0" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/><g fill="${b}" opacity=".5"><circle cx="-5" cy="-64" r="2"/><circle cx="4" cy="-66" r="1.500"/><circle cx="10" cy="-62" r="2"/></g>`,
+    pez: ([a, b, l]) => `<path d="M-20 -38C-34 -62 -48 -58 -47 -56Q-38 -38 -47 -20C-48 -18 -34 -14 -20 -38z" fill="${b}"/><path d="M-10 -56Q4 -78 20 -56z" fill="${b}"/><path d="M-4 -20Q4 -6 14 -18z" fill="${b}"/><ellipse cx="4" cy="-38" rx="32" ry="22" fill="${a}"/><path d="M-9 -58C-15 -46 -15 -30 -9 -18L-1 -16.500C-7 -30 -7 -46 -1 -59.500z" fill="${l}"/><path d="M4 -34Q-6 -28 2 -22Q12 -24 12 -33z" fill="${b}"/>${eye(20, -43, 4)}<circle cx="24" cy="-32" r="4" fill="#ff8fb0" opacity=".65"/><path d="M28 -34q3 3 7 .5" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`,
+  };
+  const WET = new Set(['ajolote', 'pez']);
+  const NAMES = { pajarito: 'Pajarito', ajolote: 'Ajolote', pez: 'Pececito', gato: 'Gatito', perro: 'Perrito', oso: 'Osito', conejo: 'Conejito' };
+  const ok = x => ({ k: ART[x?.k] ? x.k : 'pajarito', c: COLORS[x?.c] ? x.c : null });
+  const draw = (x, d) => { const o = ok(x); return ART[o.k](COLORS[o.c || d]) };
+  // fish and axolotls get a bowl when their partner lives on land
+  const bowl = s => `<path d="M-26 -78C-54 -62 -50 0 -20 0H20C50 0 54 -62 26 -78z" fill="#cfeef7" opacity=".75"/><path d="M-41 -52C-48 -24 -38 0 -20 0H20C38 0 48 -24 41 -52Q30 -46 20 -52T0 -52T-20 -52T-41 -52z" fill="#8fd3e6" opacity=".7"/><g transform="translate(0 -7) scale(.66)">${s}</g><circle cx="-27" cy="-40" r="2.600" fill="#fff"/><circle cx="-31" cy="-30" r="1.800" fill="#fff"/><path d="M-28 -78H28" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M33 -60Q41 -44 38 -28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+  function scene(a, b) {
+    const A = ok(a), B = ok(b), wa = WET.has(A.k), wb = WET.has(B.k), sea = wa && wb, wire = A.k === 'pajarito' && B.k === 'pajarito';
+    const one = (x, d, wet) => { const s = draw(x, d); return wet && !sea ? bowl(s) : s }, up = sea ? 90 : 98;
+    return (sea ? `<path d="M-900 34q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#8fd3e6" opacity=".55"/><path d="M-900 46q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#6fc0da" opacity=".4"/><path d="M168 112q-8 -16 2 -30t0 -26M432 112q8 -16 -2 -30t0 -26" fill="none" stroke="#4f9a66" stroke-width="6" stroke-linecap="round"/><g fill="#fff" opacity=".85"><circle cx="186" cy="58" r="4"/><circle cx="193" cy="46" r="2.500"/><circle cx="412" cy="62" r="3"/><circle cx="405" cy="50" r="4"/><circle cx="300" cy="86" r="2.500"/></g>` : '')
+      + (wire ? `<path d="M-400 58Q300 116 1000 58" fill="none" style="stroke:var(--ink)" stroke-width="4"/>` : '')
+      + `<g transform="translate(243 ${up})"><g class="ch">${one(A, 'rosa', wa)}</g></g><g transform="translate(357 ${up}) scale(-1 1)"><g class="ch">${one(B, 'crema', wb)}</g></g><path class="ht" d="M300 16c-12-14-26 2 0 20 26-18 12-34 0-20z" style="fill:${sea ? '#fff' : 'var(--top)'}"/>`;
+  }
+  const THEMES = {
+    rosa: { n: 'Rosa', top: '#c2386b', but: '#f7a8c4', ink: '#4a1530', soft: '#7f4259', g: ['#f79fbe', '#fbc4d5', '#f9b3ca', '#fff3e4'] },
+    lila: { n: 'Lila', top: '#7a4bb8', but: '#d3bdf2', ink: '#2f1a4f', soft: '#65508a', g: ['#cdb4f2', '#e6d8fa', '#d9c4f5', '#fdf5ec'] },
+    cielo: { n: 'Cielo', top: '#1f6fa8', but: '#a9d6f2', ink: '#10304a', soft: '#45667f', g: ['#9ccff0', '#cfe8f8', '#b5dcf4', '#fff6ea'] },
+    menta: { n: 'Menta', top: '#1f7a5c', but: '#a8dfc6', ink: '#10382b', soft: '#456b5e', g: ['#9adcc0', '#cdeedd', '#b4e5cf', '#fff7ea'] },
+    durazno: { n: 'Durazno', top: '#b8461c', but: '#fbc19d', ink: '#4a2010', soft: '#80513c', g: ['#fbb48c', '#fdd9bf', '#fbc5a3', '#fff6e6'] },
+    cafe: { n: 'Café', top: '#85542f', but: '#e6c9a8', ink: '#3b2414', soft: '#6d523e', g: ['#e3c19b', '#f1dfc9', '#e9ccac', '#fffaf1'] },
+    noche: { n: 'Noche', dark: 1, top: '#d3487b', but: '#f7a8c4', ink: '#ffeef3', soft: '#dbb0c0', g: ['#6b2650', '#472048', '#5b2147', '#241021'] },
+  };
+  function theme(k) {
+    const T = THEMES[k] || THEMES.rosa, r = document.documentElement.style, set = (n, v) => r.setProperty('--' + n, v);
+    set('top', T.top); set('but', T.but); set('ink', T.ink); set('soft', T.soft); T.g.forEach((c, i) => set('g' + i, c));
+    set('dark', T.dark ? '#2b0f20' : T.ink); set('hi', T.dark ? '#ff9dbd' : T.top); set('bad', T.dark ? '#ffb0a8' : '#a3133f');
+    set('bg', T.g[3]); set('panel', T.dark ? 'rgba(255,255,255,.11)' : 'rgba(255,255,255,.55)'); set('glass', T.dark ? 'rgba(58,24,50,.5)' : 'rgba(255,250,244,.5)');
+    set('sheet', T.dark ? 'rgba(52,23,46,.96)' : 'rgba(255,248,241,.9)'); set('rim', T.dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.85)');
+    r.colorScheme = T.dark ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]').content = T.g[0];
+  }
+  window.look = { scene, draw, theme, THEMES, COLORS, NAMES, ok };
+})();

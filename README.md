@@ -1,6 +1,6 @@
 # Nosotros dos
 
-App para organizarse en pareja: citas, calendario, pagos e ingresos, listas, recados, ideas para salir, clima, conteo de noviazgo y matrimonio, y la racha de te amos. En español e inglés. Se instala en iPhone y Android desde el navegador.
+App para organizarse en pareja: citas, calendario, pagos e ingresos, listas, recados, ideas para salir, clima, conteo de noviazgo y matrimonio, y la racha de te amos. Cada quien escoge su animalito y los colores. En español e inglés. Se instala en iPhone y Android desde el navegador.
 
 ## Cómo guarda los datos
 
