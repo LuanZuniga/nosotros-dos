@@ -25,6 +25,7 @@ function plan(db, st, now, scheduled) {
   if (scheduled && hour >= 7 && hour < 12 && st.morning !== day) {
     st.morning = day; const tom = iso(D(day) + DAY), ev = list('events').filter(x => hits(x, day));
     const due = list('bills').filter(x => [day, tom].some(d => hits(x, d) && !x.paid?.[d.slice(0, 7)]));
+    for (const w of ['a', 'b']) if (list('notes').some(x => x.open === day && x.by === w)) out.push({ to: other(w), es: ['Hoy se abre una cartita', `${nm[w]} te la dejó guardada.`], en: ['A letter opens today', `${nm[w]} saved it for you.`], url: '#inicio' });
     if (ev.length) out.push({ to: 'ab', es: ['Hoy tienen', ev.map(x => x.title).join(', ')], en: ['Today', ev.map(x => x.title).join(', ')], url: '#calendario' });
     if (due.length) out.push({ to: 'ab', es: ['Pagos que vencen', due.map(x => x.name).join(', ') + ' (hoy o mañana)'], en: ['Bills due', due.map(x => x.name).join(', ') + ' (today or tomorrow)'], url: '#pagos' });
   }

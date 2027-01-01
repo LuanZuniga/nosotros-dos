@@ -88,8 +88,8 @@
     const T = THEMES[k] || THEMES.rosa, r = document.documentElement.style, set = (n, v) => r.setProperty('--' + n, v);
     set('top', T.top); set('but', T.but); set('ink', T.ink); set('soft', T.soft); T.g.forEach((c, i) => set('g' + i, c));
     set('dark', T.dark ? '#2b0f20' : T.ink); set('hi', T.dark ? '#ff9dbd' : T.top); set('bad', T.dark ? '#ffb0a8' : '#a3133f');
-    set('bg', T.g[3]); set('panel', T.dark ? 'rgba(255,255,255,.11)' : 'rgba(255,255,255,.55)'); set('glass', T.dark ? 'rgba(58,24,50,.5)' : 'rgba(255,250,244,.5)');
-    set('sheet', T.dark ? 'rgba(52,23,46,.96)' : 'rgba(255,248,241,.9)'); set('rim', T.dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.85)');
+    set('bg', T.g[3]); set('panel', T.dark ? 'rgba(255,255,255,.11)' : 'rgba(255,255,255,.8)'); set('glass', T.dark ? 'rgba(58,24,50,.82)' : 'rgba(255,251,246,.86)');
+    set('sheet', T.dark ? 'rgba(52,23,46,.96)' : 'rgba(255,249,243,.97)'); set('rim', T.dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.85)');
     r.colorScheme = T.dark ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]').content = T.g[0];
   }
   window.look = { MOODS, face: (m, x, d) => { face = m; const s = draw(x, d); face = ''; return s + (AURA[m] ? AURA[m](1) : '') }, GIFTS, GIFT, scene, draw, theme, THEMES, COLORS, NAMES, ok };
