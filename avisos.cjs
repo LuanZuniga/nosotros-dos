@@ -20,12 +20,12 @@ function plan(db, st, now, scheduled) {
   const said = (w, d) => +db[`love/${w}-${d.slice(0, 7)}`]?.days?.[d.slice(8)] > 0;
   const first = !st.seen; st.seen ||= {}; st.love ||= {};
   for (const w of ['a', 'b']) { const n = total(w), up = n - (st.love[w] ?? n); st.love[w] = n; if (!first && up > 0) out.push({ to: other(w), es: [`${nm[w]} te dijo te amo`, up > 1 ? `${up} veces. Contéstale.` : 'Contéstale.'], en: [`${nm[w]} said I love you`, up > 1 ? `${up} times. Say it back.` : 'Say it back.'], url: '#inicio' }) }
-  const T = { notes: ['te dejó un recado', 'left you a note', '#inicio'], events: ['apuntó algo en la agenda', 'added something to the calendar', '#calendario'], photos: ['subió una foto', 'added a photo', '#nosotros'], qa: ['ya contestó la pregunta del día', 'answered the question of the day', '#inicio'] };
+  const T = { events: ['apuntó algo en la agenda', 'added something to the calendar', '#calendario'], photos: ['subió una foto', 'added a photo', '#nosotros'] };
   for (const c in T) { const ids = list(c), old = new Set(st.seen[c] || []); st.seen[c] = ids.map(x => x.id).slice(-3000); if (first) continue; for (const w of ['a', 'b']) if (ids.some(x => !old.has(x.id) && (x.by || x.who) === w)) out.push({ to: other(w), es: ['Nosotros dos', `${nm[w]} ${T[c][0]}.`], en: ['Nosotros dos', `${nm[w]} ${T[c][1]}.`], url: T[c][2] }) }
   if (scheduled && hour >= 7 && hour < 12 && st.morning !== day) {
     st.morning = day; const tom = iso(D(day) + DAY), ev = list('events').filter(x => hits(x, day));
     const due = list('bills').filter(x => [day, tom].some(d => hits(x, d) && !x.paid?.[d.slice(0, 7)]));
-    for (const w of ['a', 'b']) if (list('notes').some(x => x.open === day && x.by === w)) out.push({ to: other(w), es: ['Hoy se abre una cartita', `${nm[w]} te la dejó guardada.`], en: ['A letter opens today', `${nm[w]} saved it for you.`], url: '#inicio' });
+    for (const w of ['a', 'b']) { const c = list('chores').filter(x => x.next <= day && (x.who === w || x.who === 'ab')).map(x => x.text); if (c.length) out.push({ to: w, es: ['Hoy te toca', c.join(', ')], en: ['Your turn today', c.join(', ')], url: '#listas' }) }
     if (ev.length) out.push({ to: 'ab', es: ['Hoy tienen', ev.map(x => x.title).join(', ')], en: ['Today', ev.map(x => x.title).join(', ')], url: '#calendario' });
     if (due.length) out.push({ to: 'ab', es: ['Pagos que vencen', due.map(x => x.name).join(', ') + ' (hoy o mañana)'], en: ['Bills due', due.map(x => x.name).join(', ') + ' (today or tomorrow)'], url: '#pagos' });
   }

@@ -37,7 +37,7 @@
       for (let i = 0; queue.length && i < 5; i++) {
         const sent = queue.slice(), next = apply(base, sent);
         // only news for the partner wakes the notifications; the rest is saved quietly
-        const love = sent.some(x => x.p.startsWith('love/')) && Date.now() - ls.get('nd-love', 0) > 6e5, news = love || sent.some(x => x.v && /^(notes|events|qa|photos)\//.test(x.p) && !(x.p in base));
+        const love = sent.some(x => x.p.startsWith('love/')) && Date.now() - ls.get('nd-love', 0) > 6e5, news = love || sent.some(x => x.v && /^(events|photos)\//.test(x.p) && !(x.p in base));
         if (love) ls.set('nd-love', Date.now());
         const r = await fetch(url(), { method: 'PUT', headers: head({ 'Content-Type': 'application/json' }), body: JSON.stringify({ message: news ? 'Cambios de la app' : 'Cambios de la app [skip ci]', content: enc(JSON.stringify(next, null, 1)), ...(sha ? { sha } : {}) }) });
         if (r.ok) { const j = await r.json(); sha = j.content.sha; etag = null; base = next; queue = queue.filter(x => !sent.includes(x)); ls.set('nd-base', base); ls.set('nd-queue', queue); emit() }

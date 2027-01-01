@@ -76,21 +76,21 @@
       + `<g transform="translate(243 ${up})"><g class="ch" data-who="a"><g transform="scale(${size})">${one(A, 'rosa', wa, ma)}</g></g></g><g transform="translate(357 ${up}) scale(-1 1)"><g class="ch" data-who="b"><g transform="scale(${size})">${one(B, 'crema', wb, mb)}</g></g></g>${mood(ma, -1, 243)}${mood(mb, 1, 357)}<path class="ht" d="M300 16c-12-14-26 2 0 20 26-18 12-34 0-20z" style="fill:${sea ? '#fff' : 'var(--top)'}"/>`;
   }
   const THEMES = {
-    rosa: { n: 'Rosa', top: '#c2386b', but: '#f7a8c4', ink: '#4a1530', soft: '#7f4259', g: ['#f79fbe', '#fbc4d5', '#f9b3ca', '#fff3e4'] },
-    lila: { n: 'Lila', top: '#7a4bb8', but: '#d3bdf2', ink: '#2f1a4f', soft: '#65508a', g: ['#cdb4f2', '#e6d8fa', '#d9c4f5', '#fdf5ec'] },
-    cielo: { n: 'Cielo', top: '#1f6fa8', but: '#a9d6f2', ink: '#10304a', soft: '#45667f', g: ['#9ccff0', '#cfe8f8', '#b5dcf4', '#fff6ea'] },
-    menta: { n: 'Menta', top: '#1f7a5c', but: '#a8dfc6', ink: '#10382b', soft: '#456b5e', g: ['#9adcc0', '#cdeedd', '#b4e5cf', '#fff7ea'] },
-    durazno: { n: 'Durazno', top: '#b8461c', but: '#fbc19d', ink: '#4a2010', soft: '#80513c', g: ['#fbb48c', '#fdd9bf', '#fbc5a3', '#fff6e6'] },
-    cafe: { n: 'Café', top: '#85542f', but: '#e6c9a8', ink: '#3b2414', soft: '#6d523e', g: ['#e3c19b', '#f1dfc9', '#e9ccac', '#fffaf1'] },
-    noche: { n: 'Noche', dark: 1, top: '#d3487b', but: '#f7a8c4', ink: '#ffeef3', soft: '#dbb0c0', g: ['#6b2650', '#472048', '#5b2147', '#241021'] },
+    rosa: { n: 'Rosa', top: '#c0476b', but: '#f2b8c6', ink: '#33202a', soft: '#7a5f6b', g: ['#f6c9d3', '#fae3e6', '#f5cdd6', '#fdf9f5'] },
+    lila: { n: 'Lila', top: '#7659b0', but: '#cfc0ea', ink: '#2a2238', soft: '#6b6180', g: ['#d9cdf0', '#ebe4f7', '#dcd1f1', '#fbf9f7'] },
+    cielo: { n: 'Cielo', top: '#2f6f9f', but: '#b2d3e8', ink: '#1c2b38', soft: '#576b7a', g: ['#bcd9ec', '#dcebf5', '#c5dfef', '#f8faf9'] },
+    menta: { n: 'Menta', top: '#2f7a63', but: '#b0dac9', ink: '#1b2e28', soft: '#566c64', g: ['#b9dfd0', '#dbeee6', '#c2e3d6', '#f9faf6'] },
+    durazno: { n: 'Durazno', top: '#b9573a', but: '#f3c3ab', ink: '#36241d', soft: '#7d6257', g: ['#f6cdb9', '#fae4d8', '#f5d0bd', '#fdf9f4'] },
+    cafe: { n: 'Café', top: '#86604a', but: '#dcc6b2', ink: '#2e241e', soft: '#6f6259', g: ['#e2d0be', '#efe5da', '#e4d3c3', '#fbf9f5'] },
+    noche: { n: 'Noche', dark: 1, top: '#c9547d', but: '#8d4a68', ink: '#f6ecf0', soft: '#bda7b2', g: ['#3a2533', '#33212d', '#37232f', '#1b1319'] },
   };
   function theme(k) {
     const T = THEMES[k] || THEMES.rosa, r = document.documentElement.style, set = (n, v) => r.setProperty('--' + n, v);
     set('top', T.top); set('but', T.but); set('ink', T.ink); set('soft', T.soft); T.g.forEach((c, i) => set('g' + i, c));
     set('dark', T.dark ? '#2b0f20' : T.ink); set('hi', T.dark ? '#ff9dbd' : T.top); set('bad', T.dark ? '#ffb0a8' : '#a3133f');
-    set('bg', T.g[3]); set('panel', T.dark ? 'rgba(255,255,255,.11)' : 'rgba(255,255,255,.8)'); set('glass', T.dark ? 'rgba(58,24,50,.82)' : 'rgba(255,251,246,.86)');
-    set('sheet', T.dark ? 'rgba(52,23,46,.96)' : 'rgba(255,249,243,.97)'); set('rim', T.dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.85)');
-    r.colorScheme = T.dark ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]').content = T.g[0];
+    set('bg', T.g[3]); set('panel', T.dark ? '#3a2b35' : `color-mix(in srgb,${T.top} 6%,#fff)`); set('glass', T.dark ? '#2a1e26' : '#fff');
+    set('sheet', T.dark ? '#2f222a' : '#fff'); set('rim', T.dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.85)');
+    r.colorScheme = T.dark ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]').content = T.g[1];
   }
   window.look = { MOODS, face: (m, x, d) => { face = m; const s = draw(x, d); face = ''; return s + (AURA[m] ? AURA[m](1) : '') }, GIFTS, GIFT, scene, draw, theme, THEMES, COLORS, NAMES, ok };
 })();

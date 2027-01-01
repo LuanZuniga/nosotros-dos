@@ -1,6 +1,6 @@
 # Nosotros dos
 
-App para organizarse en pareja: citas, calendario, pagos e ingresos, listas, recados, lista de planes, cartitas sorpresa, clima, conteo de noviazgo y matrimonio, y la racha de te amos. Cada quien escoge su animalito y los colores. En español e inglés. Se instala en iPhone y Android desde el navegador.
+App para organizarse en pareja: citas, calendario, pagos e ingresos, listas, quehaceres por turnos, qué cenar, lista de planes, clima, conteo de noviazgo y matrimonio, y la racha de te amos. Cada quien escoge su animalito y los colores. En español e inglés. Se instala en iPhone y Android desde el navegador.
 
 ## Cómo guarda los datos
 
@@ -26,4 +26,4 @@ Copia `avisos.yml` en tu repositorio privado como `.github/workflows/avisos.yml`
 
 Las fotos se guardan en la carpeta `fotos/` del repositorio privado. Si borras una, sigue en el historial de Git.
 
-Licencia MIT.
+Licencia MIT. La letra es Figtree (SIL Open Font License, ver `figtree-OFL.txt`).
