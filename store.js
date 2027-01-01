@@ -47,13 +47,13 @@
       tell('ok');
     } catch (e) { tell(e.status === 401 || e.status === 403 && !queue.length ? 'key' : 'off') }
     busy = false;
-    timer = setTimeout(sync, document.hidden ? 120000 : queue.length ? 4000 : 8000);
+    timer = setTimeout(sync, document.hidden ? 120000 : queue.length ? 2500 : 3000);
   }
   let soon = 0;
   function write(p, v) {
     queue = queue.filter(x => x.p !== p); queue.push({ p, v }); ls.set('nd-queue', queue); emit();
     // wait a moment so that a burst of taps is one save
-    clearTimeout(soon); soon = setTimeout(sync, 1500);
+    clearTimeout(soon); soon = setTimeout(sync, /^(mood|settings)\//.test(p) ? 350 : 1200);
   }
   const sub = f => { const g = () => f(); subs.add(g); queueMicrotask(g); return () => subs.delete(g) };
 

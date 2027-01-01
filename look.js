@@ -3,7 +3,16 @@
 (() => {
   const K = '#4a1530';
   const COLORS = { rosa: ['#f08fb4', '#c2386b', '#ffd9e6'], crema: ['#fff8ee', '#f3c9b6', '#ffffff'], naranja: ['#f6a04d', '#c96a22', '#ffe6c9'], cafe: ['#b07a52', '#7d4f30', '#edd3b8'], gris: ['#a9a6b4', '#76728a', '#ecebf1'], negro: ['#4f4858', '#2b2632', '#d9d4de'], azul: ['#7cc0ea', '#3f86c4', '#dff1fd'], verde: ['#8fce9b', '#4f9a66', '#e2f6e4'], amarillo: ['#ffd46b', '#e0a22e', '#fff3cd'], lila: ['#c3a5ec', '#8a64c4', '#efe6fc'] };
-  const eye = (x, y, r = 3.6) => `<circle cx="${x}" cy="${y}" r="${r + 1.5}" fill="#fff" opacity=".9"/><circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><circle cx="${x + 1.2}" cy="${y - 1.3}" r="1.2" fill="#fff"/>`;
+  // the face follows the mood while an animal is being drawn
+  let face = '';
+  const eye = (x, y, r = 3.6) => {
+    if (face === 'sueno') return `<path d="M${x - r - 1.5} ${y}q${r + 1.5} ${r + 1.5} ${2 * r + 3} 0" fill="none" stroke="${K}" stroke-width="2.200" stroke-linecap="round"/>`;
+    if (face === 'feliz' || face === 'fiesta') return `<path d="M${x - r - 1.5} ${y + 1.5}q${r + 1.5} ${-r - 4} ${2 * r + 3} 0" fill="none" stroke="${K}" stroke-width="2.600" stroke-linecap="round"/>`;
+    if (face === 'amor') return `<path d="M${x} ${y + 5}c-9 -6 -5 -13 0 -8c5 -5 9 2 0 8z" fill="#ff3d78" stroke="#fff" stroke-width=".8"/>`;
+    const side = x < 0 ? -1 : 1, brow = face === 'enojo' ? `<path d="M${x - side * 6} ${y - 5}L${x + side * 5} ${y - 9}" stroke="${K}" stroke-width="2.800" stroke-linecap="round"/>` : face === 'triste' ? `<path d="M${x - side * 5} ${y - 9}L${x + side * 5} ${y - 6}" stroke="${K}" stroke-width="2.200" stroke-linecap="round"/><path class="tear" d="M${x + side * 2} ${y + 6}q4 6 0 8q-4 -2 0 -8z" fill="#6ec3f0"/>` : '';
+    return `<g class="ey">` + open(x, y, r) + `</g>` + brow;
+  };
+  const open = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r + 1.5}" fill="#fff" opacity=".9"/><circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><circle cx="${x + 1.2}" cy="${y - 1.3}" r="1.2" fill="#fff"/>`;
   const cheek = (x, y) => [-x, x].map(v => `<circle cx="${v}" cy="${y}" r="4.200" fill="#ff8fb0" opacity=".65"/>`).join('');
   const smile = (y, w = 6) => `<path d="M0 ${y}q${-w / 2} 4 ${-w} .5M0 ${y}q${w / 2} 4 ${w} .5" fill="none" stroke="${K}" stroke-width="1.800" stroke-linecap="round"/>`;
   const body = (a, l, w = 23) => `<path d="M${-w} 0C${-w - 5} -32 -14 -44 0 -44S${w + 5} -32 ${w} 0z" fill="${a}"/><ellipse cx="0" cy="-13" rx="12" ry="13" fill="${l}"/>`;
@@ -17,6 +26,19 @@
     conejo: ([a, b, l]) => `<circle cx="24" cy="-9" r="8" fill="${l}" stroke="${b}" stroke-width="1"/>${body(a, l, 21)}${paws(a, b)}${both(s => `<path d="M${s * 5} -62C${s * 0} -92 ${s * 10} -104 ${s * 17} -98S${s * 22} -76 ${s * 17} -60z" fill="${a}"/><path d="M${s * 9} -70C${s * 7} -86 ${s * 11} -95 ${s * 14} -92S${s * 17} -78 ${s * 14} -68z" fill="${b}" opacity=".7"/>`)}<ellipse cx="0" cy="-54" rx="24" ry="20" fill="${a}"/>${eye(-10, -56)}${eye(10, -56)}${cheek(16, -48)}<path d="M-3 -51h6l-3 3.500z" fill="#e0557f"/>${smile(-47, 5)}<rect x="-3" y="-45" width="6" height="5" rx="1.200" fill="#fff" stroke="${K}" stroke-width=".8"/>`,
     ajolote: ([a, b, l]) => `<path d="M8 -9C30 -2 36 -16 43 -26C48 -4 28 7 4 -1z" fill="${b}"/><path d="M-15 -30C-19 -6 -9 0 0 0S19 -6 15 -30z" fill="${a}"/><ellipse cx="0" cy="-13" rx="9" ry="11" fill="${l}"/>${both(s => `<path d="M${s * 13} -20l${s * 11} 6" stroke="${a}" stroke-width="7" stroke-linecap="round"/><path d="M${s * 23} -58Q${s * 33} -62 ${s * 38} -74M${s * 27} -50Q${s * 38} -50 ${s * 46} -57M${s * 25} -41Q${s * 36} -36 ${s * 44} -38" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"/>`)}<ellipse cx="0" cy="-49" rx="30" ry="21" fill="${a}"/>${eye(-16, -50)}${eye(16, -50)}${cheek(21, -41)}<path d="M-9 -43q9 8 18 0" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/><g fill="${b}" opacity=".5"><circle cx="-5" cy="-64" r="2"/><circle cx="4" cy="-66" r="1.500"/><circle cx="10" cy="-62" r="2"/></g>`,
     pez: ([a, b, l]) => `<path d="M-20 -38C-34 -62 -48 -58 -47 -56Q-38 -38 -47 -20C-48 -18 -34 -14 -20 -38z" fill="${b}"/><path d="M-10 -56Q4 -78 20 -56z" fill="${b}"/><path d="M-4 -20Q4 -6 14 -18z" fill="${b}"/><ellipse cx="4" cy="-38" rx="32" ry="22" fill="${a}"/><path d="M-9 -58C-15 -46 -15 -30 -9 -18L-1 -16.500C-7 -30 -7 -46 -1 -59.500z" fill="${l}"/><path d="M4 -34Q-6 -28 2 -22Q12 -24 12 -33z" fill="${b}"/>${eye(20, -43, 4)}<circle cx="24" cy="-32" r="4" fill="#ff8fb0" opacity=".65"/><path d="M28 -34q3 3 7 .5" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`,
+  };
+  const MOODS = { feliz: 'Feliz', amor: 'Con amor', sueno: 'Con sueño', hambre: 'Con hambre', chamba: 'Trabajando', fiesta: 'De fiesta', triste: 'Triste', enojo: 'De malas' };
+  const heart = (x, y, k, c) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 9C-13 0 -7 -10 0 -4C7 -10 13 0 0 9z" fill="${c}"/>`;
+  // what floats around each one; side is -1 on the left and 1 on the right
+  const AURA = {
+    feliz: s => [0, 1, 2].map(i => `<path class="au" style="animation-delay:${-i * .9}s" transform="translate(${s * (34 + i * 7)} ${-62 - i * 13})" d="M0 -6L1.700 -1.700 6 0 1.700 1.700 0 6 -1.700 1.700 -6 0 -1.700 -1.700z" fill="#ffc83d"/>`).join(''),
+    amor: s => [0, 1, 2, 3].map(i => `<g class="up" style="animation-delay:${-i * .7}s">${heart(s * (20 + i % 3 * 13), -62, .7 + i % 2 * .3, i % 2 ? '#ff5c8d' : '#ff8fb5')}</g>`).join(''),
+    sueno: s => [0, 1, 2].map(i => `<g class="up" style="animation-delay:${-i * 1}s"><path transform="translate(${s * 30 + i * 6} ${-62 - i * 5}) scale(${.7 + i * .25})" d="M-6 -6H6L-6 6H6" fill="none" style="stroke:var(--hi)" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></g>`).join(''),
+    hambre: s => `<g class="bob"><circle cx="${s * 31}" cy="-64" r="2.600" fill="#fff"/><circle cx="${s * 36}" cy="-72" r="4" fill="#fff"/><g transform="translate(${s * 46} -91)"><ellipse rx="22" ry="16" fill="#fff"/><path d="M-13 6A13 13 0 0 1 13 6z" fill="#f4b942" stroke="#c98a1d" stroke-width="1.400"/><path d="M-11 0q3 -5 5 -1q3 -6 6 -1q3 -5 5 0q3 -3 6 2" fill="none" stroke="#5fae4b" stroke-width="3.400" stroke-linecap="round"/><circle cx="-3" cy="-4" r="2" fill="#e0446f"/><circle cx="5" cy="-4" r="2" fill="#e0446f"/></g></g>`,
+    chamba: s => `<g transform="translate(${-s * 4} 2)"><path d="M-22 -2L-19 -23H19L22 -2z" fill="#4b5268"/><path d="M-17 -5L-15 -20H15L17 -5z" fill="#2c3245"/>${heart(0, -12, .55, '#ff8fb5')}<rect x="-26" y="-3" width="52" height="5" rx="2.500" fill="#8d95ad"/></g>${[0, 1, 2].map(i => `<circle class="dot" style="animation-delay:${i * .25}s" cx="${s * 30 + i * 8 - 8}" cy="-88" r="3.400" fill="#fff"/>`).join('')}`,
+    fiesta: s => Array.from({ length: 12 }, (_, i) => `<rect class="cf" style="animation-delay:${-(i * 37 % 20) / 10}s" x="${(i * 29 % 84) - 42}" y="-108" width="5" height="8" rx="1" fill="${['#ff5c8d', '#5bb8e8', '#ffc83d', '#8fce9b', '#c3a5ec'][i % 5]}"/>`).join(''),
+    triste: s => `<g class="bob" transform="translate(0 0)"><path d="M-22 -92a10 10 0 0 1 2 -20 14 14 0 0 1 26 -4 11 11 0 0 1 16 11 7 7 0 0 1 0 13z" fill="#b9c2d6"/></g>${[0, 1, 2, 3].map(i => `<path class="dr" style="animation-delay:${-i * .28}s" d="M${-15 + i * 10} -88l-1.500 7" stroke="#6ec3f0" stroke-width="2.600" stroke-linecap="round"/>`).join('')}`,
+    enojo: s => [-1, 1].map(q => `<g class="pf" style="animation-delay:${q * .3}s"><path d="M${q * 24} -78q${q * 12} -6 ${q * 8} -14M${q * 32} -70q${q * 12} -2 ${q * 13} -11" fill="none" stroke="#ff5a4a" stroke-width="4" stroke-linecap="round"/></g>`).join(''),
   };
   const WET = new Set(['ajolote', 'pez']);
   const NAMES = { pajarito: 'Pajarito', ajolote: 'Ajolote', pez: 'Pececito', gato: 'Gatito', perro: 'Perrito', oso: 'Osito', conejo: 'Conejito' };
@@ -46,12 +68,12 @@
       + (w === 'Lluvia' || w === 'Tormenta' ? `<g stroke="#6fb3dc" stroke-width="2.200" stroke-linecap="round" opacity=".8">${many(26, i => `<path class="rn" style="animation-delay:${-(i * 37 % 110) / 100}s" d="M${100 + i * 16} ${-90 + i * 29 % 40}l-2 9"/>`)}</g>` : '')
       + (w === 'Nieve' ? `<g fill="#fff">${many(26, i => `<circle class="sn" style="animation-delay:${-(i * 53 % 600) / 100}s" cx="${100 + i * 16}" cy="${-80 + i * 29 % 30}" r="${2 + i % 3 * .7}"/>`)}</g>` : '');
   }
-  function scene(a, b, env) {
+  function scene(a, b, env, ma, mb) {
     const A = ok(a), B = ok(b), wa = WET.has(A.k), wb = WET.has(B.k), sea = wa && wb, wire = A.k === 'pajarito' && B.k === 'pajarito';
-    const one = (x, d, wet) => { const s = draw(x, d); return wet && !sea ? bowl(s) : s }, up = sea ? 90 : 98, days = env?.days || 0, size = env ? .84 + .24 * Math.min(1, days / 30) : 1;
+    const one = (x, d, wet, m) => { face = m || ''; const s = draw(x, d); face = ''; return `<g class="br">${wet && !sea ? bowl(s) : s}</g>` }, mood = (m, s, x) => AURA[m] ? `<g transform="translate(${x} ${up})" pointer-events="none">${AURA[m](s)}</g>` : '', up = sea ? 90 : 98, days = env?.days || 0, size = env ? .84 + .24 * Math.min(1, days / 30) : 1;
     return (env ? around(env, sea) : '') + (sea ? `<path d="M-900 34q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#8fd3e6" opacity=".55"/><path d="M-900 46q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#6fc0da" opacity=".4"/><path d="M168 112q-8 -16 2 -30t0 -26M432 112q8 -16 -2 -30t0 -26" fill="none" stroke="#4f9a66" stroke-width="6" stroke-linecap="round"/><g fill="#fff" opacity=".85"><circle cx="186" cy="58" r="4"/><circle cx="193" cy="46" r="2.500"/><circle cx="412" cy="62" r="3"/><circle cx="405" cy="50" r="4"/><circle cx="300" cy="86" r="2.500"/></g>` : '')
       + (wire ? `<path d="M-400 58Q300 116 1000 58" fill="none" style="stroke:var(--ink)" stroke-width="4"/>` : '')
-      + `<g transform="translate(243 ${up})"><g class="ch"><g transform="scale(${size})">${one(A, 'rosa', wa)}</g></g></g><g transform="translate(357 ${up}) scale(-1 1)"><g class="ch"><g transform="scale(${size})">${one(B, 'crema', wb)}</g></g></g><path class="ht" d="M300 16c-12-14-26 2 0 20 26-18 12-34 0-20z" style="fill:${sea ? '#fff' : 'var(--top)'}"/>`;
+      + `<g transform="translate(243 ${up})"><g class="ch" data-who="a"><g transform="scale(${size})">${one(A, 'rosa', wa, ma)}</g></g></g><g transform="translate(357 ${up}) scale(-1 1)"><g class="ch" data-who="b"><g transform="scale(${size})">${one(B, 'crema', wb, mb)}</g></g></g>${mood(ma, -1, 243)}${mood(mb, 1, 357)}<path class="ht" d="M300 16c-12-14-26 2 0 20 26-18 12-34 0-20z" style="fill:${sea ? '#fff' : 'var(--top)'}"/>`;
   }
   const THEMES = {
     rosa: { n: 'Rosa', top: '#c2386b', but: '#f7a8c4', ink: '#4a1530', soft: '#7f4259', g: ['#f79fbe', '#fbc4d5', '#f9b3ca', '#fff3e4'] },
@@ -70,5 +92,5 @@
     set('sheet', T.dark ? 'rgba(52,23,46,.96)' : 'rgba(255,248,241,.9)'); set('rim', T.dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.85)');
     r.colorScheme = T.dark ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]').content = T.g[0];
   }
-  window.look = { GIFTS, GIFT, scene, draw, theme, THEMES, COLORS, NAMES, ok };
+  window.look = { MOODS, face: (m, x, d) => { face = m; const s = draw(x, d); face = ''; return s + (AURA[m] ? AURA[m](1) : '') }, GIFTS, GIFT, scene, draw, theme, THEMES, COLORS, NAMES, ok };
 })();
