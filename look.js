@@ -20,16 +20,38 @@
   };
   const WET = new Set(['ajolote', 'pez']);
   const NAMES = { pajarito: 'Pajarito', ajolote: 'Ajolote', pez: 'Pececito', gato: 'Gatito', perro: 'Perrito', oso: 'Osito', conejo: 'Conejito' };
-  const ok = x => ({ k: ART[x?.k] ? x.k : 'pajarito', c: COLORS[x?.c] ? x.c : null });
-  const draw = (x, d) => { const o = ok(x); return ART[o.k](COLORS[o.c || d]) };
+  const ok = x => ({ h: GIFT[x?.h] ? x.h : '', k: ART[x?.k] ? x.k : 'pajarito', c: COLORS[x?.c] ? x.c : null });
+  // gifts stand on the head, at the height of each animal
+  const TOP = { pajarito: [12, -68], gato: [0, -74], perro: [0, -76], oso: [0, -77], conejo: [0, -72], ajolote: [0, -68], pez: [12, -59] };
+  const GIFT = {
+    flor: `<g transform="translate(13 2)">${[0, 72, 144, 216, 288].map(a => `<circle cx="0" cy="-6" r="5" fill="#ff8fb5" stroke="#d94f82" stroke-width=".8" transform="rotate(${a})"/>`).join('')}<circle r="4" fill="#ffd46b"/></g>`,
+    gorro: `<path d="M-12 3L0 -25 12 3Q0 8 -12 3z" fill="#5bb8e8"/><path d="M-8.500 -5L6 -11M-11 2L9.500 -4" stroke="#fff" stroke-width="3"/><circle cy="-26" r="5" fill="#ffd46b"/>`,
+    mono: `<g transform="translate(0 -1)"><path d="M0 0C-8 -13 -21 -11 -19 0S-8 13 0 0C8 -13 21 -11 19 0S8 13 0 0z" fill="#e0446f"/><circle r="5" fill="#b02c52"/></g>`,
+    corona: `<path d="M-15 4L-17 -14 -8 -6 0 -19 8 -6 17 -14 15 4Q0 8 -15 4z" fill="#ffc83d" stroke="#d99a16" stroke-width="1.400" stroke-linejoin="round"/><circle cx="0" cy="-3" r="2.600" fill="#e0446f"/><circle cx="-9" cy="-1" r="2" fill="#5bb8e8"/><circle cx="9" cy="-1" r="2" fill="#5bb8e8"/>`,
+  };
+  const GIFTS = [['flor', 3, 'Florecita'], ['gorro', 7, 'Gorrito'], ['mono', 14, 'Moñito'], ['corona', 30, 'Corona'], ['casa', 60, 'Casita'], ['arco', 100, 'Arcoíris']];
+  const draw = (x, d) => { const o = ok(x), [tx, ty] = TOP[o.k]; return ART[o.k](COLORS[o.c || d]) + (GIFT[x?.h] ? `<g transform="translate(${tx} ${ty})">${GIFT[x.h]}</g>` : '') };
   // fish and axolotls get a bowl when their partner lives on land
   const bowl = s => `<path d="M-26 -78C-54 -62 -50 0 -20 0H20C50 0 54 -62 26 -78z" fill="#cfeef7" opacity=".75"/><path d="M-41 -52C-48 -24 -38 0 -20 0H20C38 0 48 -24 41 -52Q30 -46 20 -52T0 -52T-20 -52T-41 -52z" fill="#8fd3e6" opacity=".7"/><g transform="translate(0 -7) scale(.66)">${s}</g><circle cx="-27" cy="-40" r="2.600" fill="#fff"/><circle cx="-31" cy="-30" r="1.800" fill="#fff"/><path d="M-28 -78H28" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M33 -60Q41 -44 38 -28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
-  function scene(a, b) {
+  const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  function around(env, sea) { // sun or moon, clouds, rain or snow, and the ground
+    const w = env.sky, wet = w === 'Lluvia' || w === 'Tormenta' || w === 'Nieve', grey = wet || w === 'Nublado' || w === 'Neblina';
+    const cloud = (x, y, k, o) => `<g transform="translate(${x} ${y}) scale(${k})" opacity="${o}"><path class="cl" d="M-30 12a13 13 0 0 1 2-26 19 19 0 0 1 36-5 14 14 0 0 1 20 14 9 9 0 0 1 0 17z" fill="${grey ? '#dfe3ee' : '#fff'}"/></g>`;
+    return (env.night ? `<path d="M192 -14a17 17 0 1 0 17 23 14 14 0 0 1 -17 -23z" fill="#ffe08a"/>` + [[250, -46], [276, -28], [334, -50], [366, -34], [182, -10], [312, -14], [150, -40], [455, -44], [500, -20], [90, -24]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.6 + i % 3 * .5}" style="fill:var(--hi)" opacity=".7"/>`).join('')
+      : `<circle cx="196" cy="2" r="24" fill="#ffe7a3" opacity=".6"/><circle cx="196" cy="2" r="15" fill="#ffcf5c"/>`)
+      + (w === 'Soleado' ? cloud(352, -14, .55, .75) : cloud(222, 6, .8, .95) + cloud(330, -14, .9, .95) + cloud(120, -30, .9, .8) + cloud(520, -24, 1, .8))
+      + (env.days >= 100 ? ['#ff8f9f', '#ffc46b', '#fff0a0', '#a5e0b0', '#9ccff0', '#cdb4f2'].map((c, i) => `<path d="M${188 + i * 6} 84A${112 - i * 6} ${112 - i * 6} 0 0 1 ${412 - i * 6} 84" fill="none" stroke="${c}" stroke-width="6.400" opacity=".8"/>`).join('') : '')
+      + (env.days >= 60 && !sea ? `<g transform="translate(412 82) scale(.56)"><path d="M-26 0V-30H26V0z" fill="#fff3e0"/><path d="M-33 -28L0 -56 33 -28z" fill="#d9648f"/><path d="M-7 0V-16a7 7 0 0 1 14 0V0z" fill="#a8653c"/><circle cx="-16" cy="-18" r="4.500" fill="#8fd3e6"/><circle cx="16" cy="-18" r="4.500" fill="#8fd3e6"/></g>` : '')
+      + (sea ? '' : `<path d="M-900 104C-500 66 -200 92 60 74S420 60 640 82 1200 70 1500 96V160H-900z" style="fill:color-mix(in srgb,var(--but) 72%,var(--g3))"/><path d="M-900 120C-300 92 100 88 300 92S900 96 1500 118V180H-900z" style="fill:var(--but)"/>`)
+      + (w === 'Lluvia' || w === 'Tormenta' ? `<g stroke="#6fb3dc" stroke-width="2.200" stroke-linecap="round" opacity=".8">${many(26, i => `<path class="rn" style="animation-delay:${-(i * 37 % 110) / 100}s" d="M${100 + i * 16} ${-90 + i * 29 % 40}l-2 9"/>`)}</g>` : '')
+      + (w === 'Nieve' ? `<g fill="#fff">${many(26, i => `<circle class="sn" style="animation-delay:${-(i * 53 % 600) / 100}s" cx="${100 + i * 16}" cy="${-80 + i * 29 % 30}" r="${2 + i % 3 * .7}"/>`)}</g>` : '');
+  }
+  function scene(a, b, env) {
     const A = ok(a), B = ok(b), wa = WET.has(A.k), wb = WET.has(B.k), sea = wa && wb, wire = A.k === 'pajarito' && B.k === 'pajarito';
-    const one = (x, d, wet) => { const s = draw(x, d); return wet && !sea ? bowl(s) : s }, up = sea ? 90 : 98;
-    return (sea ? `<path d="M-900 34q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#8fd3e6" opacity=".55"/><path d="M-900 46q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#6fc0da" opacity=".4"/><path d="M168 112q-8 -16 2 -30t0 -26M432 112q8 -16 -2 -30t0 -26" fill="none" stroke="#4f9a66" stroke-width="6" stroke-linecap="round"/><g fill="#fff" opacity=".85"><circle cx="186" cy="58" r="4"/><circle cx="193" cy="46" r="2.500"/><circle cx="412" cy="62" r="3"/><circle cx="405" cy="50" r="4"/><circle cx="300" cy="86" r="2.500"/></g>` : '')
+    const one = (x, d, wet) => { const s = draw(x, d); return wet && !sea ? bowl(s) : s }, up = sea ? 90 : 98, days = env?.days || 0, size = env ? .84 + .24 * Math.min(1, days / 30) : 1;
+    return (env ? around(env, sea) : '') + (sea ? `<path d="M-900 34q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#8fd3e6" opacity=".55"/><path d="M-900 46q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#6fc0da" opacity=".4"/><path d="M168 112q-8 -16 2 -30t0 -26M432 112q8 -16 -2 -30t0 -26" fill="none" stroke="#4f9a66" stroke-width="6" stroke-linecap="round"/><g fill="#fff" opacity=".85"><circle cx="186" cy="58" r="4"/><circle cx="193" cy="46" r="2.500"/><circle cx="412" cy="62" r="3"/><circle cx="405" cy="50" r="4"/><circle cx="300" cy="86" r="2.500"/></g>` : '')
       + (wire ? `<path d="M-400 58Q300 116 1000 58" fill="none" style="stroke:var(--ink)" stroke-width="4"/>` : '')
-      + `<g transform="translate(243 ${up})"><g class="ch">${one(A, 'rosa', wa)}</g></g><g transform="translate(357 ${up}) scale(-1 1)"><g class="ch">${one(B, 'crema', wb)}</g></g><path class="ht" d="M300 16c-12-14-26 2 0 20 26-18 12-34 0-20z" style="fill:${sea ? '#fff' : 'var(--top)'}"/>`;
+      + `<g transform="translate(243 ${up})"><g class="ch"><g transform="scale(${size})">${one(A, 'rosa', wa)}</g></g></g><g transform="translate(357 ${up}) scale(-1 1)"><g class="ch"><g transform="scale(${size})">${one(B, 'crema', wb)}</g></g></g><path class="ht" d="M300 16c-12-14-26 2 0 20 26-18 12-34 0-20z" style="fill:${sea ? '#fff' : 'var(--top)'}"/>`;
   }
   const THEMES = {
     rosa: { n: 'Rosa', top: '#c2386b', but: '#f7a8c4', ink: '#4a1530', soft: '#7f4259', g: ['#f79fbe', '#fbc4d5', '#f9b3ca', '#fff3e4'] },
@@ -48,5 +70,5 @@
     set('sheet', T.dark ? 'rgba(52,23,46,.96)' : 'rgba(255,248,241,.9)'); set('rim', T.dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.85)');
     r.colorScheme = T.dark ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]').content = T.g[0];
   }
-  window.look = { scene, draw, theme, THEMES, COLORS, NAMES, ok };
+  window.look = { GIFTS, GIFT, scene, draw, theme, THEMES, COLORS, NAMES, ok };
 })();

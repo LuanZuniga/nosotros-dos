@@ -18,4 +18,12 @@ Este repositorio tiene solo el código. Los datos van en otro repositorio, **pri
 
 El clima viene de [Open-Meteo](https://open-meteo.com). La ciudad se pone desde la app y se guarda con los datos privados.
 
+La ubicación es opcional: cada quien la prende en su teléfono, se redondea a unos 100 metros y solo se manda con la app abierta. Ojo: como los datos viven en Git, el repositorio privado guarda el historial de cambios, también el de ubicaciones.
+
+## Avisos al teléfono
+
+Copia `avisos.yml` en tu repositorio privado como `.github/workflows/avisos.yml` y córrelo una vez desde Actions. Crea sus propias llaves y manda los avisos. En iPhone solo funcionan con la app agregada a la pantalla de inicio.
+
+Las fotos se guardan en la carpeta `fotos/` del repositorio privado. Si borras una, sigue en el historial de Git.
+
 Licencia MIT.

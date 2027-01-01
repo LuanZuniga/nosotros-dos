@@ -1,0 +1,37 @@
+# Copia este archivo en tu repositorio privado, en .github/workflows/avisos.yml
+name: Avisos
+on:
+  push:
+    branches: [main]
+    paths: [datos.json]
+  schedule:
+    - cron: '7 0,1,13,14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: avisos
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: LuanZuniga/nosotros-dos
+          path: .app
+      - run: npm install --prefix /tmp/n --no-audit --no-fund web-push@3.6.7
+      - run: node .app/avisos.cjs
+        env:
+          NODE_PATH: /tmp/n/node_modules
+          ZONA: America/New_York
+          SITIO: https://luanzuniga.github.io/nosotros-dos/
+      - run: |
+          git config user.name avisos
+          git config user.email avisos@users.noreply.github.com
+          git add claves.json push.json avisos.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Avisos [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 2; done
+          exit 1
