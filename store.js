@@ -9,6 +9,7 @@
   // A key can arrive in the link (#k=...). Read it once and take it out of the address.
   const m = location.hash.match(/^#k=([\w.-]+)~([\w-]+)~([\w.-]+)$/);
   if (m) { ls.set('nd-key', { owner: m[2], repo: m[3], token: m[1] }); history.replaceState(null, '', location.pathname) }
+  addEventListener('hashchange', () => { if (location.hash.startsWith('#k=')) location.reload() });
   let key = ls.get('nd-key', null), base = ls.get('nd-base', {}), queue = ls.get('nd-queue', []);
   let on = false, sha = null, etag = null, busy = false, timer = 0, state = 'ok';
   const subs = new Set();

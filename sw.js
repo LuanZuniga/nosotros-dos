@@ -1,6 +1,6 @@
 // The app opens without a connection: try the network first, then the saved copy.
-const C = 'nd-1';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'store.js', 'manifest.webmanifest', 'icon-192.png']))) });
+const C = 'nd-2';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'store.js', 'qrcode.js', 'manifest.webmanifest', 'icon-192.png']))) });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
