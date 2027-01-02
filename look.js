@@ -42,7 +42,7 @@
   };
   const WET = new Set(['ajolote', 'pez']);
   const NAMES = { pajarito: 'Pajarito', ajolote: 'Ajolote', pez: 'Pececito', gato: 'Gatito', perro: 'Perrito', oso: 'Osito', conejo: 'Conejito' };
-  const ok = x => ({ h: GIFT[x?.h] ? x.h : '', k: ART[x?.k] ? x.k : 'pajarito', c: COLORS[x?.c] ? x.c : null });
+  const ok = x => ({ h: GIFT[x?.h] ? x.h : '', o: SUIT[x?.o] ? x.o : '', m: PET[x?.m] ? x.m : '', k: ART[x?.k] ? x.k : 'pajarito', c: COLORS[x?.c] ? x.c : null });
   // gifts stand on the head, at the height of each animal
   const TOP = { pajarito: [12, -68], gato: [0, -74], perro: [0, -76], oso: [0, -77], conejo: [0, -72], ajolote: [0, -68], pez: [12, -59] };
   const GIFT = {
@@ -51,8 +51,33 @@
     mono: `<g transform="translate(0 -1)"><path d="M0 0C-8 -13 -21 -11 -19 0S-8 13 0 0C8 -13 21 -11 19 0S8 13 0 0z" fill="#e0446f"/><circle r="5" fill="#b02c52"/></g>`,
     corona: `<path d="M-15 4L-17 -14 -8 -6 0 -19 8 -6 17 -14 15 4Q0 8 -15 4z" fill="#ffc83d" stroke="#d99a16" stroke-width="1.400" stroke-linejoin="round"/><circle cx="0" cy="-3" r="2.600" fill="#e0446f"/><circle cx="-9" cy="-1" r="2" fill="#5bb8e8"/><circle cx="9" cy="-1" r="2" fill="#5bb8e8"/>`,
   };
+  // shop gifts, paid with te amos. Hats use the head; suits start at the neck (b goes behind the animal); pets stand at its side.
+  Object.assign(GIFT, {
+    gorra: '<path d="M-14 3Q-15 -14 0 -14T14 3Q0 7 -14 3z" fill="#3f86c4"/><path d="M8 -1Q24 -3 30 4Q20 8 8 5z" fill="#2c628f"/><circle cy="-14" r="2.4" fill="#2c628f"/><path d="M0 1C-7 -4 -4 -9 0 -6C4 -9 7 -4 0 1z" fill="#fff"/>',
+    vaquero: '<path d="M-29 -4Q-14 3 0 1T29 -4Q20 9 0 9T-29 -4z" fill="#8a5230"/><path d="M-14 3Q-15 -19 -7 -19Q0 -14 7 -19Q15 -19 14 3Q0 7 -14 3z" fill="#b87547"/><path d="M-14 -2Q0 3 14 -2V3Q0 7 -14 3z" fill="#4d2b19"/><circle cx="0" cy="2" r="2.4" fill="#ffc83d"/>',
+    charro: '<path d="M-34 -6Q-30 9 0 9T34 -6Q20 1 0 1T-34 -6z" fill="#2b2632" stroke="#ffc83d" stroke-width="2" stroke-linejoin="round"/><path d="M-13 3Q-9 -24 0 -25T13 3Q0 7 -13 3z" fill="#3b3444"/><path d="M-13 1Q0 6 13 1" fill="none" stroke="#ffc83d" stroke-width="3"/><path d="M-5 -6q5 -9 10 0M-4 -11q4 -6 8 0" fill="none" stroke="#ffc83d" stroke-width="1.6"/>',
+    copa: '<ellipse cy="3" rx="22" ry="5.5" fill="#2b2632"/><path d="M-13 3L-15 -24Q0 -28 15 -24L13 3Q0 7 -13 3z" fill="#3b3444"/><path d="M-13.4 -4Q0 0 13.4 -4L13 3Q0 7 -13 3z" fill="#e0446f"/>',
+  });
+  const SUIT = {
+    bufanda: { f: '<path d="M7 5L17 25 8 29 0 8z" fill="#c9372c"/><path d="M12 15l-9 4M15 21l-9 4" stroke="#fff" stroke-width="2"/><path d="M-19 -3Q0 7 19 -3L19 5Q0 14 -19 5z" fill="#e5533d"/><path d="M-11 0v8M0 2.500v8M11 0v8" stroke="#fff" stroke-width="2.4"/>' },
+    capa: { b: '<path d="M-15 -4C-32 8 -40 24 -42 33Q-21 38 0 33T42 33C40 24 32 8 15 -4z" fill="#d93a4f"/>', f: '<path d="M-18 -2Q0 8 18 -2" fill="none" stroke="#d93a4f" stroke-width="6" stroke-linecap="round"/><circle cy="15" r="9" fill="#ffc83d"/><path d="M0 20C-9 13 -5 7 0 11C5 7 9 13 0 20z" fill="#d93a4f"/>' },
+    vestido: { f: '<path d="M-15 -1Q0 6 15 -1L17 12Q35 22 33 30Q24 35 16 30Q8 36 0 31Q-8 36 -16 30Q-24 35 -33 30Q-35 22 -17 12z" fill="#ff8fb5"/><path d="M-17 11Q0 17 17 11" fill="none" stroke="#c2386b" stroke-width="4"/><g fill="#fff"><circle cx="-18" cy="23" r="2"/><circle cx="-6" cy="25" r="2"/><circle cx="6" cy="25" r="2"/><circle cx="18" cy="23" r="2"/></g>' },
+    traje: { f: '<path d="M-19 -1Q0 6 19 -1Q26 14 23 28Q0 34 -23 28Q-26 14 -19 -1z" fill="#2c3245"/><path d="M-10 1L0 24 10 1Q0 5 -10 1z" fill="#fff"/><path d="M-10 1L-14 12 0 26 14 12 10 1" fill="none" stroke="#454d66" stroke-width="2.4"/><path d="M0 5L-9 0V10zM0 5L9 0V10z" fill="#e0446f"/><circle cy="5" r="2.2" fill="#b02c52"/><circle cx="14" cy="17" r="2.6" fill="#ff5c8d"/>' },
+  };
+  const NECK = { pajarito: [7, -32, .88], gato: [0, -34, 1], perro: [0, -33, 1], oso: [0, -34, 1.14], conejo: [0, -34, .94], ajolote: [0, -28, .78], pez: [4, -30, .8] };
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="1.700" fill="${K}"/>`;
+  const PET = {
+    mariposa: '<g class="bob" transform="translate(0 -26)"><path d="M0 0C-6 -16 -20 -14 -17 -3S-4 5 0 0C6 -16 20 -14 17 -3S4 5 0 0z" fill="#b18cf0"/><path d="M0 0C-12 2 -14 13 -7 13S0 5 0 0C12 2 14 13 7 13S0 5 0 0z" fill="#ff8fb5"/><path d="M0 -6V9M0 -6l-4 -6M0 -6l4 -6" stroke="#4a1530" stroke-width="2" stroke-linecap="round"/></g>',
+    pollito: '<path d="M-5 0v-4M4 0v-4" stroke="#f2a33a" stroke-width="2.4" stroke-linecap="round"/><ellipse cy="-13" rx="13" ry="11" fill="#ffd94f"/><circle cx="4" cy="-24" r="9" fill="#ffe06b"/><path d="M12 -25l7 3-7 3z" fill="#f2a33a"/><path d="M-9 -15q6 8 11 0" fill="#f0bd2c"/><path d="M3 -33l-1 -5M6 -33l2 -4" stroke="#f0bd2c" stroke-width="2" stroke-linecap="round"/>' + dot(7, -25),
+    tortuga: '<path d="M-10 0v-6M8 0v-6" stroke="#6fb36a" stroke-width="6" stroke-linecap="round"/><path d="M14 -7Q26 -8 25 -17T14 -18z" fill="#8fce7f"/><path d="M-18 -6Q-16 -27 0 -27T17 -6z" fill="#4f9a66"/><path d="M-20 -6H18" stroke="#d9b36c" stroke-width="4" stroke-linecap="round"/><path d="M-8 -9L-4 -19H4L8 -9" fill="none" stroke="#8fce9b" stroke-width="2.400"/>' + dot(21, -15),
+    dragon: '<path d="M-8 -4Q-24 -2 -22 -14" fill="none" stroke="#3fae8d" stroke-width="5" stroke-linecap="round"/><path d="M-4 -18Q-20 -36 -18 -14z" fill="#ffb25b"/><path d="M-10 0C-13 -18 -6 -22 0 -22S12 -16 10 0z" fill="#56c7a5"/><ellipse cx="2" cy="-8" rx="5" ry="7" fill="#d8f5e6"/><path d="M-4 -36l-2 -7 7 5zM8 -37l3 -7 3 8z" fill="#ffb25b"/><ellipse cx="5" cy="-28" rx="12" ry="10" fill="#56c7a5"/><path d="M19 -25q6 -3 11 1q-5 4 -11 2z" fill="#ff7a3d"/>' + dot(3, -30) + dot(11, -30),
+  };
+  const rose = '<path d="M0 0V-18M0 -7q7 0 8 -6q-7 -1 -8 6" fill="#4f9a66" stroke="#4f9a66" stroke-width="2" stroke-linecap="round"/><circle cy="-23" r="7.500" fill="#e0304f"/><path d="M-5 -25q5 -6 10 0q-1 6 -5 6t-3 -5q3 -2 4 1" fill="none" stroke="#a3163a" stroke-width="1.600" stroke-linecap="round"/>';
+  const vase = n => n ? [0, -1, 1, -2, 2].slice(0, n).reverse().map(i => `<g transform="translate(${i * 1.5} -10) rotate(${i * 19})">${rose}</g>`).join('') + '<path d="M-8 -17H8L6 0H-6z" fill="#8fd3e6" stroke="#fff" stroke-width="1.400"/>' : '';
+  const SHOP = [['rosa', 'r', 10, 'Una rosa'], ['gorra', 'h', 50, 'Gorra'], ['vaquero', 'h', 80, 'Sombrero vaquero'], ['copa', 'h', 100, 'Sombrero de gala'], ['charro', 'h', 120, 'Sombrero charro'], ['bufanda', 'o', 60, 'Bufanda'], ['capa', 'o', 120, 'Capa de héroe'], ['vestido', 'o', 150, 'Vestido'], ['traje', 'o', 150, 'Traje elegante'], ['mariposa', 'm', 80, 'Mariposa'], ['pollito', 'm', 100, 'Pollito'], ['tortuga', 'm', 150, 'Tortuguita'], ['dragon', 'm', 300, 'Dragoncito']];
+  const item = (id, x, d) => { const s = SHOP.find(g => g[0] === id)?.[1]; return s === 'r' ? `<svg viewBox="-18 -36 36 40" aria-hidden="true">${rose}</svg>` : s === 'm' ? `<svg viewBox="-26 -46 56 50" aria-hidden="true">${PET[id]}</svg>` : `<svg viewBox="-56 -112 112 118" aria-hidden="true">${draw({ ...x, [s]: id }, d)}</svg>` };
   const GIFTS = [['flor', 3, 'Florecita'], ['gorro', 7, 'Gorrito'], ['mono', 14, 'Moñito'], ['corona', 30, 'Corona'], ['casa', 60, 'Casita'], ['arco', 100, 'Arcoíris']];
-  const draw = (x, d) => { const o = ok(x), [tx, ty] = TOP[o.k]; return ART[o.k](COLORS[o.c || d]) + (GIFT[x?.h] ? `<g transform="translate(${tx} ${ty})">${GIFT[x.h]}</g>` : '') };
+  const draw = (x, d) => { const o = ok(x), [tx, ty] = TOP[o.k], [nx, ny, ns] = NECK[o.k], S = SUIT[o.o], at = s => s ? `<g transform="translate(${nx} ${ny}) scale(${ns})">${s}</g>` : ''; return at(S?.b) + ART[o.k](COLORS[o.c || d]) + at(S?.f) + (GIFT[x?.h] ? `<g transform="translate(${tx} ${ty})">${GIFT[x.h]}</g>` : '') };
   // fish and axolotls get a bowl when their partner lives on land
   const bowl = s => `<path d="M-26 -78C-54 -62 -50 0 -20 0H20C50 0 54 -62 26 -78z" fill="#cfeef7" opacity=".75"/><path d="M-41 -52C-48 -24 -38 0 -20 0H20C38 0 48 -24 41 -52Q30 -46 20 -52T0 -52T-20 -52T-41 -52z" fill="#8fd3e6" opacity=".7"/><g transform="translate(0 -7) scale(.66)">${s}</g><circle cx="-27" cy="-40" r="2.600" fill="#fff"/><circle cx="-31" cy="-30" r="1.800" fill="#fff"/><path d="M-28 -78H28" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M33 -60Q41 -44 38 -28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
   const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -70,10 +95,10 @@
   }
   function scene(a, b, env, ma, mb) {
     const A = ok(a), B = ok(b), wa = WET.has(A.k), wb = WET.has(B.k), sea = wa && wb, wire = A.k === 'pajarito' && B.k === 'pajarito';
-    const one = (x, d, wet, m) => { face = m || ''; const s = draw(x, d); face = ''; return `<g class="br">${wet && !sea ? bowl(s) : s}</g>` }, mood = (m, s, x) => AURA[m] ? `<g transform="translate(${x} ${up})" pointer-events="none">${AURA[m](s)}</g>` : '', up = sea ? 90 : 98, days = env?.days || 0, size = env ? .84 + .24 * Math.min(1, days / 30) : 1;
+    const one = (x, d, wet, m, r) => { face = m || ''; const s = draw(x, d); face = ''; return `<g class="br">${wet && !sea ? bowl(s) : s}</g>${x.m ? `<g transform="translate(-50 2) scale(.9)">${PET[x.m]}</g>` : ''}${r ? `<g transform="translate(40 4) scale(.8)">${vase(Math.min(5, r))}</g>` : ''}` }, mood = (m, s, x) => AURA[m] ? `<g transform="translate(${x} ${up})" pointer-events="none">${AURA[m](s)}</g>` : '', up = sea ? 90 : 98, days = env?.days || 0, size = env ? .84 + .24 * Math.min(1, days / 30) : 1;
     return (env ? around(env, sea) : '') + (sea ? `<path d="M-900 34q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#8fd3e6" opacity=".55"/><path d="M-900 46q20 -9 40 0${'t40 0'.repeat(58)}V130H-900z" fill="#6fc0da" opacity=".4"/><path d="M168 112q-8 -16 2 -30t0 -26M432 112q8 -16 -2 -30t0 -26" fill="none" stroke="#4f9a66" stroke-width="6" stroke-linecap="round"/><g fill="#fff" opacity=".85"><circle cx="186" cy="58" r="4"/><circle cx="193" cy="46" r="2.500"/><circle cx="412" cy="62" r="3"/><circle cx="405" cy="50" r="4"/><circle cx="300" cy="86" r="2.500"/></g>` : '')
       + (wire ? `<path d="M-400 58Q300 116 1000 58" fill="none" style="stroke:var(--ink)" stroke-width="4"/>` : '')
-      + `<g transform="translate(243 ${up})"><g class="ch" data-who="a"><g transform="scale(${size})">${one(A, 'rosa', wa, ma)}</g></g></g><g transform="translate(357 ${up}) scale(-1 1)"><g class="ch" data-who="b"><g transform="scale(${size})">${one(B, 'crema', wb, mb)}</g></g></g>${mood(ma, -1, 243)}${mood(mb, 1, 357)}<path class="ht" d="M300 16c-12-14-26 2 0 20 26-18 12-34 0-20z" style="fill:${sea ? '#fff' : 'var(--top)'}"/>`;
+      + `<g transform="translate(243 ${up})"><g class="ch" data-who="a"><g transform="scale(${size})">${one(A, 'rosa', wa, ma, env?.ra)}</g></g></g><g transform="translate(357 ${up}) scale(-1 1)"><g class="ch" data-who="b"><g transform="scale(${size})">${one(B, 'crema', wb, mb, env?.rb)}</g></g></g>${mood(ma, -1, 243)}${mood(mb, 1, 357)}<path class="ht" d="M300 16c-12-14-26 2 0 20 26-18 12-34 0-20z" style="fill:${sea ? '#fff' : 'var(--top)'}"/>`;
   }
   const THEMES = {
     rosa: { n: 'Rosa', top: '#c0476b', but: '#f2b8c6', ink: '#33202a', soft: '#7a5f6b', g: ['#f6c9d3', '#fae3e6', '#f5cdd6', '#fdf9f5'] },
@@ -92,5 +117,5 @@
     set('sheet', T.dark ? '#2f222a' : '#fff'); set('rim', T.dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.85)');
     r.colorScheme = T.dark ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]').content = T.g[1];
   }
-  window.look = { MOODS, face: (m, x, d) => { face = m; const s = draw(x, d); face = ''; return s + (AURA[m] ? AURA[m](1) : '') }, GIFTS, GIFT, scene, draw, theme, THEMES, COLORS, NAMES, ok };
+  window.look = { MOODS, face: (m, x, d) => { face = m; const s = draw(x, d); face = ''; return s + (AURA[m] ? AURA[m](1) : '') }, GIFTS, GIFT, SHOP, item, scene, draw, theme, THEMES, COLORS, NAMES, ok };
 })();
