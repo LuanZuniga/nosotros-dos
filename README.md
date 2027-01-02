@@ -18,7 +18,7 @@ Este repositorio tiene solo el código. Los datos van en otro repositorio, **pri
 
 El clima viene de [Open-Meteo](https://open-meteo.com). La ciudad se pone desde la app y se guarda con los datos privados.
 
-La ubicación es opcional: cada quien la prende en su teléfono, se redondea a unos 100 metros y solo se manda con la app abierta. Ojo: como los datos viven en Git, el repositorio privado guarda el historial de cambios, también el de ubicaciones.
+La ubicación es opcional: cada quien la prende en su teléfono, escoge si manda el lugar exacto o solo la zona (unos 100 metros), y solo se manda con la app abierta. El mapa usa [Leaflet](https://leafletjs.com) y [OpenStreetMap](https://www.openstreetmap.org/copyright). Ojo: como los datos viven en Git, el repositorio privado guarda el historial de cambios, también el de ubicaciones.
 
 ## Avisos al teléfono
 
