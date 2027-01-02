@@ -20,7 +20,7 @@ function plan(db, st, now, scheduled) {
   const said = (w, d) => +db[`love/${w}-${d.slice(0, 7)}`]?.days?.[d.slice(8)] > 0;
   const first = !st.seen; st.seen ||= {}; st.love ||= {};
   for (const w of ['a', 'b']) { const n = total(w), up = n - (st.love[w] ?? n); st.love[w] = n; if (!first && up > 0) out.push({ to: other(w), es: [`${nm[w]} te dijo te amo`, up > 1 ? `${up} veces. Contéstale.` : 'Contéstale.'], en: [`${nm[w]} said I love you`, up > 1 ? `${up} times. Say it back.` : 'Say it back.'], url: '#inicio' }) }
-  const T = { events: ['apuntó algo en la agenda', 'added something to the calendar', '#calendario'], photos: ['subió una foto', 'added a photo', '#nosotros'] };
+  const T = { events: ['apuntó algo en la agenda', 'added something to the calendar', '#calendario'], photos: ['subió una foto', 'added a photo', '#nosotros'], gifts: ['te mandó un regalo. Ábrelo en la app', 'sent you a gift. Open it in the app', '#inicio'] };
   for (const c in T) { const ids = list(c), old = new Set(st.seen[c] || []); st.seen[c] = ids.map(x => x.id).slice(-3000); if (first) continue; for (const w of ['a', 'b']) if (ids.some(x => !old.has(x.id) && (x.by || x.who) === w)) out.push({ to: other(w), es: ['Nosotros dos', `${nm[w]} ${T[c][0]}.`], en: ['Nosotros dos', `${nm[w]} ${T[c][1]}.`], url: T[c][2] }) }
   if (scheduled && hour >= 7 && hour < 12 && st.morning !== day) {
     st.morning = day; const tom = iso(D(day) + DAY), ev = list('events').filter(x => hits(x, day));
